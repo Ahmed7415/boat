@@ -1,0 +1,89 @@
+/* ========== Responsive Enhancements ========== */
+
+/* افتراضيًا (ديسكتوب): زر المنيو مخفي */
+.menu-toggle {
+  display: none;
+}
+
+/* موبايل + تابلت */
+@media (max-width: 992px) {
+  /* ترتيب الهيدر: نخلي عندنا مكان للزر */
+  header {
+    position: fixed;          /* هو بالفعل fixed عندك، بنؤكدها */
+    left: 0;
+    right: 0;
+    margin: 30px;             /* نفس مارجنّك */
+  }
+
+  /* زر المنيو جوّه الهيدر بمكان واضح */
+  .menu-toggle {
+    all: unset;
+    position: absolute;
+    top: 8px;                 /* بعيد شوية عن الحافة */
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 22px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    z-index: 1001;            /* فوق أي صور */
+    backdrop-filter: blur(6px);
+    transition: background .2s ease, transform .2s ease;
+  }
+  .menu-toggle:hover { background: rgba(255,255,255,0.28); }
+  .menu-toggle:active { transform: scale(0.98); }
+
+  /* القائمة: تتحول لـ “درور” عائم */
+  header ul {
+    position: absolute;
+    top: 70px;
+    right: 8px;
+    left: 8px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 12px;
+    display: none;                  /* مخفية افتراضيًا */
+    flex-direction: column;
+    gap: 10px;
+  }
+  body.menu-open header ul { display: flex; }
+
+  /* إلغاء سكرول الخلفية أثناء فتح المنيو */
+  body.menu-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* منع “قفزات” hover على الموبايل */
+  header ul li a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ===== تصحيح الصور للبارالاكس على الشاشات الصغيرة =====
+     نرجعها full-height + cover لتفادي الشرائط/التمدد */
+  .main {
+    height: 100vh;            /* يحافظ على المسرح */
+    overflow: hidden;
+  }
+  .main img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+
+  /* تهذيب حجم عنوان المشهد */
+  .nouvil {
+    font-size: 14px !important;
+    transform: translateY(-120px);
+  }
+
+  /* نصوص المحتوى أصغر قليلًا */
+  .content h2 { font-size: 22px; }
+  .content p  { font-size: 16px; }
+}

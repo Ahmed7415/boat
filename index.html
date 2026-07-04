@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed web</title>
+
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="device-warning" style="display:none;">
+    <div class="warning-content">
+      <h2>Notice</h2>
+      <p>This website can only be viewed on a computer or laptop. Please use a larger screen for the best experience.</p>
+      <button id="close-warning">OK</button>
+    </div>
+  </div>
+  <header>
+      <h2><a href="#" class="logo">nouvil</a></h2>
+      <nav>
+        <div class="menu-icon" id="menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul id="nav-list">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">Product</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+  </header>
+
+  <section class="main">
+    <img src="img/stars1.png" id="stars">
+    <h2 class="nouvil">nouvil</h2>
+    <img src="img/moon2.png" id="moon">
+    <img src="img/mountains3.png" id="mountains3">
+    <img src="img/mountains4.png" id="mountains4">
+    <img src="img/river5.png" id="river">
+    <img src="img/boat6.png" id="boat">
+    <img src="img/mountains7.png" id="mountains7">
+  </section>
+
+  <div class="content">
+    <h2>Lorem ipsum dolor sit amet.</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur aperiam et neque. Delectus vel ea aperiam similique optio nihil, quas fugiat cumque accusamus.</p><br><br><br><br><br><br><br><br>
+    <p>Culpa aperiam totam laboriosam maiores magnam sed est quae pariatur accusamus. Soluta optio voluptate?</p><br><br><br><br><br><br><br><br>
+    <p>Consectetur aperiam odio minima recusandae! Impedit aspernatur sed dolorum temporibus!</p><br><br><br><br><br><br><br><br>
+  </div>
+
+  <button id="backToTop" title="العودة للأعلى">&#8679;</button>
+  <script src="main.js"></script>
+  <script>
+    // Device warning for small screens
+    function checkDeviceWarning() {
+      const warning = document.getElementById('device-warning');
+      if (window.innerWidth < 900) {
+        warning.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      } else {
+        warning.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    }
+    window.addEventListener('resize', checkDeviceWarning);
+    window.addEventListener('DOMContentLoaded', checkDeviceWarning);
+    document.addEventListener('DOMContentLoaded', function() {
+      const closeBtn = document.getElementById('close-warning');
+      if (closeBtn) {
+        closeBtn.onclick = function() {
+          // محاولة إغلاق التبويب
+          window.close();
+          // إذا لم يُغلق التبويب (بعض المتصفحات تمنع ذلك)، أخفِ الرسالة كخطة بديلة
+          document.getElementById('device-warning').style.display = 'none';
+          document.body.style.overflow = '';
+        };
+      }
+    });
+
+    // Mobile menu toggle
+    const menuIcon = document.getElementById('menu-icon');
+    const navList = document.getElementById('nav-list');
+    menuIcon.addEventListener('click', function() {
+      navList.classList.toggle('show');
+      menuIcon.classList.toggle('open');
+    });
+    // Close menu on link click (mobile)
+    navList.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function() {
+        navList.classList.remove('show');
+        menuIcon.classList.remove('open');
+      });
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTop.style.display = 'block';
+      } else {
+        backToTop.style.display = 'none';
+      }
+    });
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
